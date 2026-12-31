@@ -1,0 +1,557 @@
+{
+ "source": "Mapterhorn",
+ "limit": 150,
+ "replaced": [
+  {
+   "id": 1574,
+   "name": "Amami-Oshima Island, Tokunoshima Island, Northern part of Okinawa Island, and Iriomote Island",
+   "was": 495,
+   "now": 490,
+   "jump": 271,
+   "left": 86
+  },
+  {
+   "id": 201,
+   "name": "Ancient City of Polonnaruwa",
+   "was": 81,
+   "now": 46,
+   "jump": 365,
+   "left": 11
+  },
+  {
+   "id": 875,
+   "name": "Archaeological Ensemble of Tarraco",
+   "was": 186,
+   "now": 171,
+   "jump": 173,
+   "left": 37
+  },
+  {
+   "id": 939,
+   "name": "Archaeological Monuments Zone of Xochicalco",
+   "was": 544,
+   "now": 574,
+   "jump": 175,
+   "left": 77
+  },
+  {
+   "id": 37,
+   "name": "Archaeological Site of Carthage",
+   "was": 119,
+   "now": 128,
+   "jump": 444,
+   "left": 41
+  },
+  {
+   "id": 184,
+   "name": "Archaeological Site of Sabratha",
+   "was": 351,
+   "now": 27,
+   "jump": 305,
+   "left": 12
+  },
+  {
+   "id": 570,
+   "name": "Butrint",
+   "was": 317,
+   "now": 308,
+   "jump": 310,
+   "left": 69
+  },
+  {
+   "id": 945,
+   "name": "Chhatrapati Shivaji Terminus (formerly Victoria Terminus)",
+   "was": 309,
+   "now": 69,
+   "jump": 371,
+   "left": 25
+  },
+  {
+   "id": 1280,
+   "name": "Chief Roi Mata\u2019s Domain",
+   "was": 1109,
+   "now": 298,
+   "jump": 326,
+   "left": 42
+  },
+  {
+   "id": 1138,
+   "name": "Coiba National Park and its Special Zone of Marine Protection",
+   "was": 387,
+   "now": 395,
+   "jump": 395,
+   "left": 56
+  },
+  {
+   "id": 740,
+   "name": "Gough and Inaccessible Islands",
+   "was": 901,
+   "now": 902,
+   "jump": 167,
+   "left": 115
+  },
+  {
+   "id": 1013,
+   "name": "Gunung Mulu National Park",
+   "was": 2396,
+   "now": 1577,
+   "jump": 394,
+   "left": 164
+  },
+  {
+   "id": 672,
+   "name": "Ha Long Bay - Cat Ba Archipelago",
+   "was": 1226,
+   "now": 138,
+   "jump": 1280,
+   "left": 102
+  },
+  {
+   "id": 1376,
+   "name": "Historic Bridgetown and its Garrison",
+   "was": 191,
+   "now": 128,
+   "jump": 205,
+   "left": 40
+  },
+  {
+   "id": 1110,
+   "name": "Historic Centre of Macao",
+   "was": 283,
+   "now": 310,
+   "jump": 456,
+   "left": 50
+  },
+  {
+   "id": 940,
+   "name": "Historic Inner City of Paramaribo",
+   "was": 235,
+   "now": 26,
+   "jump": 209,
+   "left": 24
+  },
+  {
+   "id": 1322,
+   "name": "Historic Town of Grand-Bassam",
+   "was": 426,
+   "now": 14,
+   "jump": 211,
+   "left": 8
+  },
+  {
+   "id": 303,
+   "name": "Iguazu National Park",
+   "was": 428,
+   "now": 91,
+   "jump": 202,
+   "left": 21
+  },
+  {
+   "id": 1182,
+   "name": "Islands and Protected Areas of the Gulf of California",
+   "was": 339,
+   "now": 382,
+   "jump": 281,
+   "left": 80
+  },
+  {
+   "id": 565,
+   "name": "Kasbah of Algiers",
+   "was": 396,
+   "now": 405,
+   "jump": 205,
+   "left": 63
+  },
+  {
+   "id": 1700,
+   "name": "Landmarks of the Ancient Kingdom of Saba, Marib",
+   "was": 618,
+   "now": 562,
+   "jump": 304,
+   "left": 47
+  },
+  {
+   "id": 1399,
+   "name": "Levuka Historical Port Town",
+   "was": 967,
+   "now": 611,
+   "jump": 329,
+   "left": 87
+  },
+  {
+   "id": 145,
+   "name": "Los Glaciares National Park",
+   "was": 870,
+   "now": 727,
+   "jump": 330,
+   "left": 65
+  },
+  {
+   "id": 1216,
+   "name": "Malpelo Fauna and Flora Sanctuary",
+   "was": 141,
+   "now": 138,
+   "jump": 357,
+   "left": 84
+  },
+  {
+   "id": 814,
+   "name": "Morne Trois Pitons National Park",
+   "was": 1261,
+   "now": 1291,
+   "jump": 160,
+   "left": 107
+  },
+  {
+   "id": 779,
+   "name": "Mount Emei Scenic Area, including Leshan Giant Buddha Scenic Area",
+   "was": 214,
+   "now": 117,
+   "jump": 176,
+   "left": 55
+  },
+  {
+   "id": 451,
+   "name": "Old Town of Galle and its Fortifications",
+   "was": 1763,
+   "now": 75,
+   "jump": 1154,
+   "left": 30
+  },
+  {
+   "id": 151,
+   "name": "Olympic National Park",
+   "was": 128,
+   "now": 135,
+   "jump": 359,
+   "left": 41
+  },
+  {
+   "id": 1364,
+   "name": "Pearling, Testimony of an Island Economy",
+   "was": 176,
+   "now": 20,
+   "jump": 160,
+   "left": 11
+  },
+  {
+   "id": 1100,
+   "name": "Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea",
+   "was": 937,
+   "now": 980,
+   "jump": 1887,
+   "left": 104
+  },
+  {
+   "id": 1386,
+   "name": "Rock Islands Southern Lagoon",
+   "was": 127,
+   "now": 138,
+   "jump": 168,
+   "left": 81
+  },
+  {
+   "id": 1698,
+   "name": "Sado Island Gold Mines",
+   "was": 640,
+   "now": 656,
+   "jump": 219,
+   "left": 91
+  },
+  {
+   "id": 276,
+   "name": "Samarra Archaeological City",
+   "was": 239,
+   "now": 45,
+   "jump": 158,
+   "left": 11
+  },
+  {
+   "id": 1484,
+   "name": "Sites of Japan\u2019s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining",
+   "was": 1226,
+   "now": 613,
+   "jump": 707,
+   "left": 77
+  },
+  {
+   "id": 173,
+   "name": "Stone Town of Zanzibar",
+   "was": 164,
+   "now": 76,
+   "jump": 205,
+   "left": 17
+  },
+  {
+   "id": 166,
+   "name": "Sydney Opera House",
+   "was": 149,
+   "now": 104,
+   "jump": 163,
+   "left": 36
+  },
+  {
+   "id": 1707,
+   "name": "Te Henua Enata \u2013 The Marquesas Islands",
+   "was": 1244,
+   "now": 872,
+   "jump": 1073,
+   "left": 80
+  },
+  {
+   "id": 1703,
+   "name": "The Historic Centre of Odesa",
+   "was": 868,
+   "now": 70,
+   "jump": 640,
+   "left": 16
+  },
+  {
+   "id": 1768,
+   "name": "The Medinas of the Historic Sultanates of the Comoros",
+   "was": 783,
+   "now": 804,
+   "jump": 190,
+   "left": 53
+  },
+  {
+   "id": 608,
+   "name": "Ujung Kulon National Park",
+   "was": 1002,
+   "now": 190,
+   "jump": 716,
+   "left": 59
+  },
+  {
+   "id": 261,
+   "name": "Vall\u00e9e de Mai Nature Reserve",
+   "was": 588,
+   "now": 362,
+   "jump": 616,
+   "left": 58
+  },
+  {
+   "id": 1143,
+   "name": "Vega\u00f8yan \u2013 The Vega Archipelago",
+   "was": 707,
+   "now": 793,
+   "jump": 192,
+   "left": 120
+  },
+  {
+   "id": 1480,
+   "name": "Victorian Gothic and Art Deco Ensembles of Mumbai",
+   "was": 250,
+   "now": 69,
+   "jump": 356,
+   "left": 23
+  },
+  {
+   "id": 20080,
+   "name": "Toya - Usu",
+   "was": 458,
+   "now": 474,
+   "jump": 174,
+   "left": 86
+  },
+  {
+   "id": 20092,
+   "name": "Langkawi",
+   "was": 2205,
+   "now": 622,
+   "jump": 1626,
+   "left": 104
+  },
+  {
+   "id": 20166,
+   "name": "Lesvos Island",
+   "was": 316,
+   "now": 320,
+   "jump": 227,
+   "left": 46
+  },
+  {
+   "id": 20035,
+   "name": "Wudalianchi",
+   "was": 139,
+   "now": 62,
+   "jump": 308,
+   "left": 10
+  },
+  {
+   "id": 20161,
+   "name": "North West Highlands",
+   "was": 630,
+   "now": 711,
+   "jump": 255,
+   "left": 68
+  },
+  {
+   "id": 30382,
+   "name": "Circeo",
+   "was": 1295,
+   "now": 1322,
+   "jump": 210,
+   "left": 110
+  },
+  {
+   "id": 30267,
+   "name": "And Atoll",
+   "was": 426,
+   "now": 17,
+   "jump": 233,
+   "left": 15
+  },
+  {
+   "id": 30479,
+   "name": "Sahamalaza-Iles Radama",
+   "was": 205,
+   "now": 158,
+   "jump": 153,
+   "left": 45
+  },
+  {
+   "id": 30548,
+   "name": "Penang Hill",
+   "was": 706,
+   "now": 819,
+   "jump": 175,
+   "left": 67
+  },
+  {
+   "id": 30724,
+   "name": "Lake Manyara",
+   "was": 1875,
+   "now": 849,
+   "jump": 984,
+   "left": 69
+  },
+  {
+   "id": 30740,
+   "name": "Cascade Head",
+   "was": 415,
+   "now": 398,
+   "jump": 1202,
+   "left": 62
+  },
+  {
+   "id": 30031,
+   "name": "Sunshine Coast",
+   "was": 509,
+   "now": 414,
+   "jump": 216,
+   "left": 67
+  },
+  {
+   "id": 30400,
+   "name": "Tuscan Islands",
+   "was": 953,
+   "now": 1004,
+   "jump": 511,
+   "left": 82
+  },
+  {
+   "id": 30043,
+   "name": "Mono",
+   "was": 229,
+   "now": 63,
+   "jump": 156,
+   "left": 8
+  },
+  {
+   "id": 30423,
+   "name": "Sary-Chelek",
+   "was": 1707,
+   "now": 1728,
+   "jump": 183,
+   "left": 101
+  },
+  {
+   "id": 30439,
+   "name": "Wando Archipelago",
+   "was": 343,
+   "now": 376,
+   "jump": 233,
+   "left": 68
+  },
+  {
+   "id": 30621,
+   "name": "Astrakhanskiy",
+   "was": 1492,
+   "now": 3,
+   "jump": 1633,
+   "left": 1
+  },
+  {
+   "id": 30601,
+   "name": "Flores Island",
+   "was": 882,
+   "now": 899,
+   "jump": 294,
+   "left": 112
+  },
+  {
+   "id": 30607,
+   "name": "Santana Madeira",
+   "was": 1746,
+   "now": 1762,
+   "jump": 223,
+   "left": 198
+  },
+  {
+   "id": 30772,
+   "name": "Cat Ba",
+   "was": 325,
+   "now": 293,
+   "jump": 306,
+   "left": 96
+  },
+  {
+   "id": 30092,
+   "name": "Cabo de Hornos",
+   "was": 952,
+   "now": 963,
+   "jump": 347,
+   "left": 76
+  },
+  {
+   "id": 30098,
+   "name": "Torres del Paine",
+   "was": 3556,
+   "now": 1027,
+   "jump": 3928,
+   "left": 69
+  },
+  {
+   "id": 30347,
+   "name": "Taka Bonerate-Kepulauan Selayar",
+   "was": 336,
+   "now": 272,
+   "jump": 431,
+   "left": 45
+  },
+  {
+   "id": 30407,
+   "name": "Kobushi",
+   "was": 1313,
+   "now": 1370,
+   "jump": 315,
+   "left": 105
+  },
+  {
+   "id": 30425,
+   "name": "Mwali",
+   "was": 785,
+   "now": 758,
+   "jump": 956,
+   "left": 81
+  }
+ ],
+ "kept": [
+  [
+   30358,
+   "Khangchendzonga",
+   "both sources agree"
+  ]
+ ]
+}

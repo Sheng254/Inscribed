@@ -1,0 +1,93 @@
+name: Refresh data
+# Weekly. If UNESCO's data looks wrong, or any check fails, the live site stays as it was and an issue explains why.
+on:
+  schedule: [{ cron: '23 4 * * 2' }]
+  workflow_dispatch:
+    inputs:
+      accept_removals:
+        description: Accept that UNESCO has removed places from its lists
+        type: boolean
+        default: false
+# Never two refreshes at once: both would write the same files.
+concurrency: { group: refresh, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read }
+    steps:
+      # Always main, whichever branch the run was started from.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # Heights already measured are kept from the last run, so only new or moved places are measured.
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .cache/land
+          key: land-${{ github.run_id }}
+          restore-keys: land-
+      # Province boundaries are a fixed release, so download them only when the build script changes.
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .cache/adm1.json
+          key: borders-${{ hashFiles('pipeline/build.mjs') }}
+      - run: npm run data -- --refresh ${{ inputs.accept_removals && '--accept-removals' || '' }}
+      # New places need their land measured and painted too.
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - run: npm run land
+      - run: npm test
+      # Try the whole site on the new data before it reaches the main branch.
+      - run: npm run build
+      - run: npm run e2e
+        env: { SOFTWARE_GL: '1' }
+      - run: tar -cf refreshed.tar data public/data
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: refreshed, path: refreshed.tar, retention-days: 7 }
+  # The only job that can write to the repository. It runs no packages and no project code.
+  save:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { ref: main }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with: { name: refreshed }
+      - run: |
+          rm -rf data public/data
+          tar -xf refreshed.tar data public/data
+          rm refreshed.tar
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data public/data
+          git diff --cached --quiet || git commit -m "Refresh UNESCO data"
+          git push origin HEAD:main
+  deploy:
+    needs: save
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: ./.github/workflows/deploy.yml
+    with: { ref: main }
+  # Tell somebody: one open issue at a time, with a link to what went wrong.
+  alert:
+    needs: [refresh, save, deploy]
+    # Also when a job ran out of time, which counts as cancelled rather than failed.
+    if: ${{ always() && (needs.refresh.result != 'success' || needs.save.result != 'success' || needs.deploy.result != 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { issues: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: The weekly data refresh needs attention
+    steps:
+      - run: |
+          text="The refresh stopped before publishing, so the live site still shows the last good data. What happened: $RUN"
+          open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$text"; else gh issue create --title "$TITLE" --body "$text"; fi

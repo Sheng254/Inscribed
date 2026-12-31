@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>UNESCO World Heritage map in 3D: all %TOTAL% sites | Inscribed</title>
+    <meta
+      name="description"
+      content="Explore all %TOTAL% UNESCO World Heritage Sites on a 3D map. Search by country and province, see the real land each stands on, and compare any two places."
+    />
+    <meta property="og:site_name" content="Inscribed" />
+    <meta property="og:title" content="Inscribed: UNESCO World Heritage on real 3D terrain" />
+    <meta
+      property="og:description"
+      content="Search World Heritage by country and province, see the real land each site stands on, and compare any two places."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F3F5F4" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./touch.png" />
+    <link rel="preload" href="./data/index.json" as="fetch" crossorigin />
+  </head>
+  <body>
+    <!-- Shown until the map starts, and read by search engines and by browsers without JavaScript. -->
+    <div id="app">
+      <main class="boot">
+        <h1>UNESCO World Heritage on real 3D terrain</h1>
+        <p>
+          Explore %TOTAL% World Heritage Sites, with geoparks, biosphere reserves and living traditions, by
+          country and province.
+        </p>
+        <p><a href="./sites/">Browse by country</a> <a href="./lists/">Highest, newest and in danger</a></p>
+      </main>
+    </div>
+    <noscript
+      ><p style="padding: 24px; font: 17px system-ui">
+        The map needs JavaScript. The links above work without it.
+      </p></noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
