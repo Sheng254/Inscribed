@@ -363,15 +363,17 @@ test('closing a page returns to the same place in a long list', async ({ page })
   await expect(heading(page)).toContainText('traditions');
   await page.waitForTimeout(1500);
   await page.locator('.list').evaluate((l) => (l.scrollTop = 60000));
-  await page.waitForTimeout(400);
-  const before = await page.locator('.list').evaluate((l) => {
+  // The rows this far down are built after the scroll, however long that takes.
+  const opened = await page.waitForFunction(() => {
+    const l = document.querySelector('.list')!;
     const t = l.getBoundingClientRect().top;
-    const b = [...l.querySelectorAll('button[data-id]')].find(
+    const b = [...l.querySelectorAll<HTMLElement>('button[data-id]')].find(
       (x) => x.getBoundingClientRect().top > t + 100,
-    ) as HTMLElement;
-    b.click();
-    return b.dataset.id;
+    );
+    b?.click();
+    return b?.dataset.id;
   });
+  const before = await opened.jsonValue();
   await expect(page.locator('article')).toBeVisible();
   await page.locator('.back').click();
   await expect(page.locator(`[data-id="${before}"]`)).toBeInViewport();
