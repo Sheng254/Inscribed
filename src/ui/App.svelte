@@ -63,6 +63,8 @@
   );
   const country = $derived(store.ix?.countries.find((c) => c.iso === store.f.country)),
     region = $derived(store.ix?.regions.find((r) => r.country === country?.i && r.slug === store.f.region));
+  /** The title written for search engines, kept whenever nothing is chosen. */
+  const home = document.title;
   const summary = $derived(
     store.mine
       ? `${store.results.length} saved ${store.results.length === 1 ? 'place' : 'places'}`
@@ -171,7 +173,7 @@
       ? `${store.selected.name} · Inscribed`
       : store.active && store.ix
         ? `${summary} · Inscribed`
-        : 'Inscribed: explore UNESCO’s places and living traditions';
+        : home;
   });
   // Lowering the sheet puts the filters away, so the button always opens them.
   $effect(() => {

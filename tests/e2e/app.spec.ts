@@ -812,3 +812,9 @@ test('the first page says what the site is before any script runs', async ({ bro
   await expect(page.locator('main')).toContainText('higher than');
   await c.close();
 });
+
+test('the title stays descriptive once the map has started', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('World Heritage sites');
+  await expect(page).toHaveTitle(/^UNESCO World Heritage map in 3D: all [\d,]+ sites/);
+});
