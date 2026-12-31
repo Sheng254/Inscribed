@@ -8,7 +8,8 @@ export default defineConfig({
   // Map tiles come from outside services; on GitHub one slow answer shouldn't hold up a release.
   retries: process.env.CI ? 2 : 0,
   fullyParallel: true,
-  reporter: 'line',
+  // On GitHub, a failing test is named on the run's page.
+  reporter: process.env.CI ? [['github'], ['line']] : 'line',
   use: {
     baseURL: `http://localhost:${process.env.PORT ?? 5199}/inscribed/`,
     channel: 'chrome',

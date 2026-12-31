@@ -10,8 +10,12 @@ jobs:
   # Runs other people's packages, so it can read but not publish.
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     permissions: { contents: read, pages: read }
+    # The browser tests are shared between four machines. All must pass before anything is published.
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3, 4] }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { ref: '${{ inputs.ref || github.ref }}', persist-credentials: false }
@@ -28,9 +32,10 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
       # GitHub's runners include Chrome. They have no GPU, so WebGL runs in software.
-      - run: npm run e2e
+      - run: npm run e2e -- --shard=${{ matrix.part }}/4
         env: { SOFTWARE_GL: '1' }
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+      - if: matrix.part == 1
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with: { path: dist }
   # Holds the right to publish, and runs nothing but GitHub's own action.
   deploy:
