@@ -2,7 +2,7 @@
   "name": "inscribed",
   "private": true,
   "version": "0.1.0",
-  "description": "An interactive 3D map of UNESCO World Heritage Sites on real terrain",
+  "description": "An interactive 3D map of UNESCO World Heritage Sites, geoparks, biosphere reserves and living traditions",
   "keywords": [
     "unesco",
     "world-heritage",

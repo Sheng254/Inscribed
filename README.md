@@ -4,9 +4,9 @@
 
 # Inscribed
 
-**An interactive 3D map of UNESCO’s World Heritage Sites, on the real land they stand on.**
+**An interactive 3D map of UNESCO’s World Heritage Sites, geoparks, biosphere reserves and living traditions.**
 
-World Heritage · Global Geoparks · Biosphere Reserves · Living traditions
+1,273 World Heritage Sites · 241 Global Geoparks · 797 Biosphere Reserves · 903 living traditions
 
 ### [Open the live map →](https://sheng254.github.io/Inscribed/)
 
@@ -16,7 +16,7 @@ World Heritage · Global Geoparks · Biosphere Reserves · Living traditions
 
 </div>
 
-Most World Heritage maps show you a dot. Inscribed takes you down to the ground: the ridge, the gorge or the plain that made a place what it is. As of January 2027 it covers 1,273 World Heritage Sites, 241 geoparks, 797 biosphere reserves and 903 living traditions, and runs entirely in the browser.
+Most World Heritage maps show you a dot. Inscribed takes you down to the ground: the ridge, the gorge or the plain that made a place what it is. It covers all four UNESCO lists (counts above are from January 2027) and runs entirely in the browser.
 
 ## Features
 
